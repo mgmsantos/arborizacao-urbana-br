@@ -1,4 +1,4 @@
-# Arborização Urbana: São Carlos (IBGE — Censo 2022)
+# Arborização Urbana: São Carlos (IBGE - Censo 2022)
 
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white)](https://neon.tech/)
@@ -7,7 +7,7 @@
 [![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-Engine-D71F00?logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
 [![IBGE](https://img.shields.io/badge/IBGE-Censo_2022_WFS-005CA9)](https://www.ibge.gov.br/)
 
-Pipeline ETL geoespacial em Python que coleta, padroniza e armazena no **PostgreSQL / PostGIS (Neon)** os dados de arborização viária por **face de quadra** da *Pesquisa Urbanística do Entorno dos Domicílios* do **Censo 2022 (IBGE)**, tendo **São Carlos — SP** (`3548906`) como município piloto.
+Pipeline ETL geoespacial em Python que coleta, padroniza e armazena no **PostgreSQL / PostGIS (Neon)** os dados de arborização viária por **face de quadra** da *Pesquisa Urbanística do Entorno dos Domicílios* do **Censo 2022 (IBGE)**, tendo **São Carlos - SP** (`3548906`) como município piloto.
 
 ## Resumo da base carregada
 
