@@ -1,0 +1,11 @@
+requests
+pandas
+plotly
+geopandas
+python-dotenv
+pydeck
+
+# Banco de Dados
+sqlalchemy
+psycopg[binary]
+geoalchemy2
