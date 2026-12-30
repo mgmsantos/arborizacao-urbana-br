@@ -21,19 +21,26 @@ Pipeline ETL geoespacial em Python que coleta, padroniza e armazena no **Postgre
 
 ## Arquitetura do pipeline
 
+O pipeline desacopla ingestão, tratamento e carga (`Extract -> Transform -> Load`), orquestrados por `main.py` com foco em confiabilidade e reprodutibilidade:
+
+- **Ingestão resiliente e idempotente (`Extract`):** filtra por município diretamente no GeoServer via `CQL_FILTER`, detecta erros XML retornados sob HTTP `200`, aplica *retry* configurável, grava de forma atômica (`.zip.part` -> `.zip`) e pula o download se o arquivo já existir em `data/raw/`.
+- **Padronização geoespacial e tipagem (`Transform`):** reprojeta de `EPSG:4674` para `EPSG:4326`, renomeia colunas truncadas do Shapefile para `snake_case`, preserva zeros à esquerda em códigos IBGE/CEP e converte contagens com segurança para `Int64`.
+- **Enriquecimento analítico (`Transform`):** traduz o código `v4001` para `classe_arborizacao`, gera o indicador booleano `tem_arborizacao` e consolida o nome completo da via em `logradouro`.
+- **Carga espacial em nuvem (`Load`):** conecta via SQLAlchemy + `psycopg` v3 com `pool_pre_ping` e `pool_recycle` (adequado ao Neon serverless), habilita a extensão `postgis` automaticamente e grava em lotes (`chunksize=1000`).
+
 ```text
 GeoServer WFS do IBGE (CGEO:entorno_face_cd22_<uf>_4001)
-   │  CQL_FILTER por município + retry + gravação atômica (.zip.part)
-   ▼
-main.py
-   ├── Extract   (src/extract_faces_shp.py)   → download idempotente em data/raw/
-   ├── Transform (src/transform_faces_shp.py) → EPSG:4326, snake_case, Int64 e derivadas
-   └── Load      (src/load_faces_shp.py)      → Neon PostgreSQL/PostGIS (faces_sao_carlos_sp)
+        │  CQL_FILTER por município + retry + validação anti-XML
+        ▼
+main.py (orquestrador ETL)
+        │
+        ├── 1. Extract   (src/extract_faces_shp.py)   -> data/raw/*.zip (.zip.part)
+        ├── 2. Transform (src/transform_faces_shp.py) -> GeoDataFrame EPSG:4326 + derivadas
+        └── 3. Load      (src/load_faces_shp.py)      -> PostGIS em lotes (chunksize=1000)
+        │
+        ▼
+Neon PostgreSQL + PostGIS (tabela faces_sao_carlos_sp · 12.896 faces)
 ```
-
-- **Extração resiliente:** detecta respostas de erro XML sob HTTP `200`, faz *retry* configurável e evita re-download quando o arquivo local já existe.
-- **Transformação limpa:** preserva zeros à esquerda em códigos IBGE/CEP, converte contagens para `Int64` e cria `classe_arborizacao`, `tem_arborizacao` e `logradouro`.
-- **Carga espacial:** driver `psycopg` v3 com `pool_pre_ping`, habilitação automática da extensão `postgis` e envio em lotes (`chunksize=1000`).
 
 ## Estrutura do repositório
 
