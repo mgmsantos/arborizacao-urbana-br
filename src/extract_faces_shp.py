@@ -3,7 +3,12 @@ import requests
 from pathlib import Path
 from src.config import RAW_DIR, URL_BASE, COD_MUNICIPIO, UF
 
-def baixar_arborizacao_municipio(cod_municipio: int | str = COD_MUNICIPIO, uf: str = UF, max_tentativas: int = 5, espera:int = 15, sobrescrever: bool = False) -> Path:
+def baixar_arborizacao_municipio(cod_municipio: int | str = COD_MUNICIPIO,
+                                 uf: str = UF,
+                                 max_tentativas: int = 5,
+                                 espera:int = 15,
+                                 sobrescrever: bool = False
+                                 ) -> Path:
     params = {
     "service": "WFS",
     "version": "1.0.0",
@@ -38,7 +43,7 @@ def baixar_arborizacao_municipio(cod_municipio: int | str = COD_MUNICIPIO, uf: s
                             if chunk:
                                 arquivo.write(chunk)
                     tmp.replace(destino)
-                    print(f"DOwnload concluído: {destino}")
+                    print(f"Download concluído: {destino}")
                     return destino
         except requests.RequestException as erro:
             print(f"Erro na tentativa {tentativa}: {erro}")
