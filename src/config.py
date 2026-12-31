@@ -15,6 +15,6 @@ if not DATABASE_URL:
 PROJECAO = 4326
 
 URL_BASE = "https://geoservicos.ibge.gov.br/geoserver/CGEO/ows"
-
+URL_DIM_MUNICIPIO_IBGE = "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"
 COD_MUNICIPIO = 3548906
 UF = "SP"
